@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="184" viewBox="0 0 420 184" role="img" aria-labelledby="title">
+  <title id="title">Nest Wifi daily restart at 04:00, Danish display with example data</title>
+  <rect width="420" height="184" fill="black"/>
+  <g font-family="Roboto Condensed, Arial, sans-serif" text-anchor="end" fill="#aaa">
+    <text x="395" y="34" font-size="16" letter-spacing="1">NEST WIFI</text>
+    <path d="M25 47 H395" stroke="#666"/>
+    <text x="395" y="86" font-size="25" fill="white">Alle dage · 04:00</text>
+    <text x="395" y="119" font-size="18" fill="#888">Seneste forsøg · 27. dec. 04.00</text>
+    <text x="395" y="149" font-size="18">Anmodning accepteret</text>
+  </g>
+</svg>

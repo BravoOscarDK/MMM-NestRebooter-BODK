@@ -1,0 +1,14 @@
+.tools/
+.venv/
+node_modules/
+__pycache__/
+.env*
+*.log
+config.json
+AGENTS*.md
+CLAUDE.md
+.codex/
+.agents/
+.claude/
+.vscode/
+.idea/

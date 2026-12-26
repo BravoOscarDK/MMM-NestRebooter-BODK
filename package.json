@@ -1,0 +1,14 @@
+{
+  "name": "mmm-nestrebooter-bodk",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "postinstall": "node scripts/install.js",
+    "test": "node --test && node scripts/install.js test",
+    "check": "node --check node_helper.js && node --check MMM-NestRebooter-BODK.js && npm test"
+  }
+}

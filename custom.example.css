@@ -1,0 +1,41 @@
+/* Copy into ~/MagicMirror/css/custom.css. All selectors are module-specific. */
+.MMM-NestRebooter-BODK { max-width: 380px; }
+.MMM-NestRebooter-BODK .module-header {
+  color: #bbb;
+  font-size: 16px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #666;
+  padding-bottom: 6px;
+}
+.MMM-NestRebooter-BODK .module-content { padding-top: 4px; }
+.MMM-NestRebooter-BODK .nest-panel { text-align: right; line-height: 1.4; }
+
+/* Schedule and its individual parts */
+.MMM-NestRebooter-BODK .nest-schedule { font-size: 24px; line-height: 1.4; }
+.MMM-NestRebooter-BODK .nest-day { color: #eee; }
+.MMM-NestRebooter-BODK .nest-time { color: #fff; font-weight: 500; font-variant-numeric: tabular-nums; }
+.MMM-NestRebooter-BODK .nest-separator { color: #777; }
+.MMM-NestRebooter-BODK .nest-schedule .nest-separator { color: #aaa; }
+
+/* Last attempt */
+.MMM-NestRebooter-BODK .nest-last { margin-top: 5px; font-size: 17px; line-height: 1.4; }
+.MMM-NestRebooter-BODK .nest-label { color: #888; }
+.MMM-NestRebooter-BODK .nest-last .nest-separator { color: #666; }
+.MMM-NestRebooter-BODK .nest-date { color: #aaa; }
+.MMM-NestRebooter-BODK .nest-clock { color: #ccc; font-variant-numeric: tabular-nums; }
+
+/* Request result */
+.MMM-NestRebooter-BODK .nest-result { margin-top: 2px; font-size: 17px; line-height: 1.4; }
+.MMM-NestRebooter-BODK .nest-result-accepted { color: #98dcaa; }
+.MMM-NestRebooter-BODK .nest-result-pending { color: #ffda84; }
+.MMM-NestRebooter-BODK .nest-result-failed { color: #ff9696; }
+.MMM-NestRebooter-BODK .nest-result-unknown { color: #aaa; }
+
+/* Messages shown in place of the schedule */
+.MMM-NestRebooter-BODK .nest-message { font-size: 20px; line-height: 1.4; }
+.MMM-NestRebooter-BODK .nest-mode-loading { color: #aaa; }
+.MMM-NestRebooter-BODK .nest-mode-off { color: #888; }
+.MMM-NestRebooter-BODK .nest-mode-setup { color: #ffda84; }
+.MMM-NestRebooter-BODK .nest-mode-invalid { color: #ff9696; }
+.MMM-NestRebooter-BODK .nest-mode-error { color: #ff9696; }
+.MMM-NestRebooter-BODK .nest-mode-unknown { color: #aaa; }
