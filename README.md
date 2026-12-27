@@ -4,6 +4,8 @@
 
 MagicMirror² status display and built-in daily or weekly scheduler for one Nest Wifi router and two points. The unofficial Google Foyer API requests a whole-network restart. Expect temporary loss of connectivity. An accepted request does not verify physical restarts.
 
+[Find the Google OAuth token](#find-the-oauth-token-in-chrome) · [Configuration options](#configuration-options) · [Troubleshooting](#troubleshooting)
+
 ### Preview
 
 ![Danish Nest Wifi display showing a daily restart at 04:00 and the last request](docs/images/nest-wifi.svg)
@@ -12,69 +14,121 @@ Illustration with fictional data using `language: "da"`. Fonts and date formatti
 
 ## Requirements
 
-Raspberry Pi OS, Python 3.10+, python3-venv, Node.js 22+ compatible with your MagicMirror² version, and a Google account managing the network. Use the same Linux user for setup and MagicMirror². Check the Pi clock and timezone with timedatectl.
+- Raspberry Pi OS with Python 3.10+ and `python3-venv`.
+- Node.js 22+ compatible with your MagicMirror² version.
+- A Google account that manages the router and both points in Google Home.
+- A terminal on the Pi or an SSH connection from your PC. Use the same Linux user that runs MagicMirror².
+- Chrome on your PC for the one-time Google login.
 
 ## Installation
 
-Extract the ZIP into ~/MagicMirror/modules so the module folder is directly inside modules. Alternatively, clone the repository:
+### Install the module on the Pi
 
-```sh
-cd ~/MagicMirror/modules
-git clone https://github.com/BravoOscarDK/MMM-NestRebooter-BODK.git
-```
+1. Run `timedatectl` and check the local time and time zone used for scheduling.
+2. Clone the repository with the commands below. If you downloaded the ZIP, extract it directly into `~/MagicMirror/modules` and skip to step 3.
 
-From either installation:
+   ```sh
+   cd ~/MagicMirror/modules
+   git clone https://github.com/BravoOscarDK/MMM-NestRebooter-BODK.git
+   ```
 
-```sh
-cd ~/MagicMirror/modules/MMM-NestRebooter-BODK
-npm install
-```
+3. Install the dependencies and keep the terminal open in this directory.
 
-### One-time Google login
+   ```sh
+   cd ~/MagicMirror/modules/MMM-NestRebooter-BODK
+   npm install
+   ```
 
-Use a terminal on the Pi or connect from your Windows PC over SSH. Run the following in the module directory as the user running MagicMirror². Keep the terminal open while using Chrome on your PC.
+### Start Google login in the Pi terminal
 
-```sh
-.venv/bin/python manage.py setup
-```
+1. Run `.venv/bin/python manage.py setup`.
+2. At `Google account email:`, enter the email address you use to manage Nest Wifi.
+3. Leave the terminal waiting at `Paste oauth_token here:`. Enter your Google password only on Google's sign-in page.
 
-1. At `Google account email:`, enter the address of the Google account managing Nest Wifi in Google Home.
-2. Open [Google Embedded Setup](https://accounts.google.com/EmbeddedSetup) in Chrome. Check the address and sign in directly with Google. Complete two-step verification if prompted. Never enter your Google password in the terminal.
-3. Before accepting the Google prompt, press **F12** and open **Application** (under **»** if hidden). Expand **Storage → Cookies** and select `https://accounts.google.com` when available.
-4. Review the Google prompt. If you agree, click **I agree**. Look for the cookie named `oauth_token` and copy only its **Value**. The token is short-lived and single-use.
-5. Immediately paste it at `Paste oauth_token here:` in the waiting terminal and press Enter. No characters appear as you paste. Clear your clipboard afterwards. Never share this value, include it in screenshots or save it in `config.js`.
-6. Review the numbered list of networks. At `Select network number (router and two points):`, enter the number matching your router and both mesh points. If nothing matches, press **Ctrl+C** to cancel.
+### Find the OAuth token in Chrome
+
+**Where to look** — **F12 → Application → Storage → Cookies → https://accounts.google.com → oauth_token → Value**
+
+1. Open [Google Embedded Setup](https://accounts.google.com/EmbeddedSetup) in Chrome on your PC.
+2. Check the address, sign in with the same account and complete two-step verification if prompted.
+3. Before accepting Google's prompt, press **F12** in that tab.
+4. Select **Application**. If the tab is hidden, open the **»** menu.
+5. Under **Storage**, expand **Cookies** and select `https://accounts.google.com`.
+6. Review Google's prompt. If you agree, click **I agree**.
+7. In the cookie table, find `oauth_token` in the **Name** column. Use the filter box to narrow the list.
+8. Copy only the contents of the **Value** cell in that row. Return to the terminal immediately.
+
+### Finish login in the Pi terminal
+
+1. Paste the value at `Paste oauth_token here:` and press **Enter**. The terminal hides the input.
+2. Clear your clipboard. Keep the token out of screenshots, messages and `config.js`.
+3. Find your router and both points in the numbered network list.
+4. At `Select network number (router and two points):`, enter the matching number. Press **Ctrl+C** if no network matches.
+
+The token is short-lived and works once. The module saves a reusable Google credential in `~/.config/mmm-nest-bodk/account.json`. Keep this file and its backups private.
 
 ### Verify the network
 
-```sh
-.venv/bin/python manage.py check
-```
+1. Run `.venv/bin/python manage.py check` in the module directory.
+2. Confirm that the three devices are your router and both points before enabling a schedule.
 
-Confirm that the three listed devices belong to your network before enabling the schedule. Neither setup nor check restarts the network.
-
-The module stores a long-lived Google credential in `~/.config/mmm-nest-bodk/account.json` on the Pi. Keep this file and its backups private. Normal restarts reuse it. If the cookie is missing or expired, restart setup and sign in again. This unofficial login flow may change.
+Neither `setup` nor `check` restarts the network.
 
 ## Configuration
 
-Add to the modules array in ~/MagicMirror/config/config.js and restart MagicMirror²:
+### Configuration options
 
-```js
-{
-  module: "MMM-NestRebooter-BODK",
-  position: "top_right",
-  header: "Nest Wifi",
-  config: { language: "en", showLast: true, day: "all", time: "04:00" }
-}
-```
+These options belong inside `config`. MagicMirror² handles `position` and `header` separately.
 
-The example enables a daily restart at 04:00. Use day: "all" or "alle" for every day, or a full weekday name in Danish or English, e.g. day: "mandag". Use local 24-hour HH:MM for time. Remove both options to disable scheduling. Invalid or incomplete schedules and multiple active instances are rejected. Set showLast to false to hide the last attempt. Status refreshes every 30 seconds.
+| Option | Default | Description |
+| --- | --- | --- |
+| `language` | `"en"` | Display labels and dates in English (`"en"`) or Danish (`"da"`). |
+| `showLast` | `true` | Show the last restart attempt and its result when available. Set to `false` to hide both. |
+| `day` | Omitted | Use `"all"`, `"alle"` or `"alle dage"` for daily restarts, or a full English or Danish weekday name for weekly restarts. |
+| `time` | Omitted | Local time on the Pi in 24-hour `HH:MM` format, from `"00:00"` to `"23:59"`. |
 
-Restart the MagicMirror² server after changes. Its node helper runs even when the display is hidden. Missed minutes are skipped. A repeated hour during daylight saving changes cannot trigger a second attempt on the same local date.
+**Scheduling is off by default.** Set both `day` and `time` to enable it. Providing only one is invalid.
+
+### Add the module
+
+1. Open `~/MagicMirror/config/config.js`.
+2. Add one entry to the `modules` array. The example below requests a **daily network restart at 04:00**. Expect a brief outage.
+
+   ```js
+   {
+     module: "MMM-NestRebooter-BODK",
+     position: "top_right",
+     header: "Nest Wifi",
+     config: {
+       language: "en",
+       showLast: true,
+       day: "all",
+       time: "04:00"
+     }
+   }
+   ```
+
+3. Choose a schedule before saving.
+
+   | Schedule | Settings inside `config` |
+   | --- | --- |
+   | Daily at 04:00 | `day: "all", time: "04:00"` |
+   | Mondays at 03:30 | `day: "mandag", time: "03:30"` or `day: "monday", time: "03:30"` |
+   | Off | Remove both `day` and `time`. |
+
+4. Save the file and restart the MagicMirror² server after each change.
+
+### Schedule behavior
+
+- The server continues scheduling while the display is hidden.
+- The visible module refreshes its status every 30 seconds.
+- The scheduler skips missed minutes and prevents a second attempt on the same local date when the clocks go back.
 
 ### Custom CSS
 
-Copy the rules below from [custom.example.css](custom.example.css) into `~/MagicMirror/css/custom.css` and reload MagicMirror². Keep any existing rules for other modules. The example is optional and adds status colors to the monochrome preview. The header requires a configured `header`. The last attempt and result appear only with `showLast: true` and a recorded attempt.
+1. Copy the rules below from [custom.example.css](custom.example.css) into `~/MagicMirror/css/custom.css`. Keep existing rules for other modules.
+2. Adjust the colors and sizes as needed. The header uses `header`, and the last result requires `showLast: true` and a recorded attempt.
+3. Reload MagicMirror² to see the optional colors.
 
 ```css
 /* Copy into ~/MagicMirror/css/custom.css. All selectors are module-specific. */
@@ -126,13 +180,22 @@ English by default. Select Danish with `language: "da"`. Regional variants such 
 
 ## Updating
 
-If you enabled the previous standalone timer, first run `systemctl --user disable --now mmm-nest-bodk.timer`. The updated module rejects the old timer command. No standalone scheduler is needed.
-
-For Git installations run `git pull --ff-only` in the module directory. For ZIP installations replace the source files. Run `npm install` and restart MagicMirror². Account and schedule are outside the module.
+1. If you previously enabled the standalone timer, run `systemctl --user disable --now mmm-nest-bodk.timer` once. The built-in scheduler replaces it.
+2. Run `cd ~/MagicMirror/modules/MMM-NestRebooter-BODK`.
+3. For Git installations, run `git pull --ff-only`. For ZIP installations, replace the module source files.
+4. Run `npm install`.
+5. Restart MagicMirror². The account and schedule are stored outside the module directory.
 
 ## Troubleshooting
 
-Run the check command again. If login expired, stop MagicMirror² and repeat setup. If Google reports fewer or more than three devices the request is blocked. Inspect MagicMirror² server logs locally. The API can change. Use one active module entry with a valid day and time.
+| Problem | What to check |
+| --- | --- |
+| **Application** is missing | Open **»** in Chrome DevTools on the Google sign-in tab. |
+| No `oauth_token` or token expired | Cancel setup with **Ctrl+C**, [start setup again](#start-google-login-in-the-pi-terminal) and sign in again. Copy the fresh value immediately after accepting the prompt. |
+| Google login expired | Stop MagicMirror², repeat setup and [verify the network](#verify-the-network) before restarting MagicMirror². |
+| Restart blocked | Run `.venv/bin/python manage.py check` in the module directory. Google must report exactly three devices. |
+| Invalid schedule | Keep one active module entry. Check both [schedule options](#configuration-options), including the leading zero in `"04:00"`. |
+| Other errors | Inspect the MagicMirror² server logs locally. The unofficial Google login flow and API may change. |
 
 ## Validation
 
