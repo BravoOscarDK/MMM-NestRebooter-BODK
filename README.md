@@ -203,4 +203,8 @@ Run `npm run check` with Python available. Tests use mocks. Raspberry Pi operati
 
 ## License
 
-MIT. Google integration adapted from [Joep Prijsman's Nest Rebooter](https://github.com/joep1000/nest-rebooter). See LICENSE.
+MIT. See [LICENSE](LICENSE).
+
+## Credits
+
+The Google integration was adapted from [Nest Rebooter](https://github.com/joep1000/nest-rebooter) by Joep Prijsman.
